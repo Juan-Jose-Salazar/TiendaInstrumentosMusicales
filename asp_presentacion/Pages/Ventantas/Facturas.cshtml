@@ -1,0 +1,159 @@
+﻿@page
+@model Presentacion.Pages.FacturasModel
+@{
+    ViewData["Title"] = "Facturas";
+}
+
+<h2>Registro de Facturas</h2>
+
+@if (TempData["ok"] != null)
+{
+    <div class="alert alert-success">@TempData["ok"]</div>
+}
+
+<form method="post">
+
+    <!-- ============================= -->
+    <!-- DATOS GENERALES DE LA FACTURA -->
+    <!-- ============================= -->
+    <div class="card mb-3">
+        <div class="card-header bg-primary text-white">
+            Datos de la Factura
+        </div>
+        <div class="card-body">
+
+            <div class="row">
+                <div class="col-md-4">
+                    <label>Fecha</label>
+                    <input asp-for="Factura.Fecha" class="form-control" type="datetime-local" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Cliente</label>
+                    <select asp-for="Factura.Cliente" class="form-control">
+                        <option value="">-- Seleccione --</option>
+                        @foreach (var cli in Model.ListaClientes)
+                        {
+                            <option value="@cli.Id">@cli.Nombre (@cli.Documento)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Usuario</label>
+                    <input asp-for="Factura.Usuario" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================= -->
+    <!-- AGREGAR DETALLES -->
+    <!-- ============================= -->
+    <div class="card mb-3">
+        <div class="card-header bg-secondary text-white">
+            Agregar Producto
+        </div>
+        <div class="card-body">
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label>Producto</label>
+                    <select name="producto" class="form-control">
+                        <option value="">-- Seleccione --</option>
+                        @foreach (var p in Model.ListaProductos)
+                        {
+                            <option value="@p.Id">@p.Nombre (@p.Marca) - $@p.Precio</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label>Cantidad</label>
+                    <input type="number" name="cantidad" min="1" value="1" class="form-control" />
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+                    <button formaction="?handler=AgregarDetalle"
+                            formmethod="post"
+                            class="btn btn-success w-100">
+                        Agregar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================= -->
+    <!-- TABLA DE DETALLES -->
+    <!-- ============================= -->
+    <div class="card mb-3">
+        <div class="card-header bg-dark text-white">
+            Detalle de la Factura
+        </div>
+        <div class="card-body">
+
+            @if (Model.Detalles.Count == 0)
+            {
+                <p class="text-muted">No hay productos agregados.</p>
+            }
+            else
+            {
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unitario</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Detalles.Count; i++)
+                        {
+                            var d = Model.Detalles[i];
+                            <tr>
+                                <td>@d._Instrumento?.Nombre</td>
+                                <td>@d.Cantidad</td>
+                                <td>$@d.PrecioUnitario</td>
+                                <td>$@d.Subtotal</td>
+                                <td>
+                                    <button class="btn btn-danger"
+                                            formmethod="post"
+                                            formaction="?handler=BorrarDetalle&index=@i">
+                                        X
+                                    </button>
+
+                                    
+                                    <input type="hidden" asp-for="Detalles[i].IdProducto" />
+                                    <input type="hidden" asp-for="Detalles[i].Cantidad" />
+                                    <input type="hidden" asp-for="Detalles[i].PrecioUnitario" />
+                                    <input type="hidden" asp-for="Detalles[i].Subtotal" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+        </div>
+    </div>
+
+    <!-- ============================= -->
+    <!-- TOTAL Y GUARDAR -->
+    <!-- ============================= -->
+    <div class="card">
+        <div class="card-body text-end">
+            <h3>Total: <strong>$@Model.Detalles.Sum(x => x.Subtotal)</strong></h3>
+
+            <input type="hidden" asp-for="Factura.Total" />
+
+            <button formaction="?handler=Guardar"
+                    class="btn btn-primary btn-lg mt-3">
+                Guardar Factura
+            </button>
+        </div>
+    </div>
+
+</form>

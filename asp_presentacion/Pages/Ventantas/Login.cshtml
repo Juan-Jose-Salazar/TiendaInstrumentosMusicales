@@ -1,0 +1,111 @@
+﻿@page
+@model asp_presentacion.Pages.LoginModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - MusicStore</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            background: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(0, 0, 0, 0.78);
+            padding: 35px 40px;
+            border-radius: 18px;
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+            .login-container h2 {
+                text-align: center;
+                margin-bottom: 20px;
+                font-weight: 700;
+                color: #f1c40f;
+            }
+
+        label {
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        input {
+            border-radius: 10px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+            input:focus {
+                outline: 2px solid #f1c40f;
+                box-shadow: 0 0 5px #f1c40f;
+            }
+
+        button {
+            background-color: #f1c40f;
+            color: #000;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+            button:hover {
+                background-color: #cfa607;
+                cursor: pointer;
+            }
+
+        .alert {
+            text-align: center;
+            font-weight: 600;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <h2>🎸 MusicStore</h2>
+
+        @if (!string.IsNullOrEmpty(Model.Mensaje))
+        {
+            <div class="alert alert-danger">@Model.Mensaje</div>
+        }
+
+        <form method="post">
+            <label>Correo</label>
+            <input asp-for="Correo" class="form-control" placeholder="Ingrese su correo" />
+
+            <label>Contraseña</label>
+            <input asp-for="Contrasena" type="password" class="form-control" placeholder="Ingrese su contraseña" />
+
+            <button type="submit">Ingresar</button>
+        </form>
+    </div>
+
+</body>
+</html>

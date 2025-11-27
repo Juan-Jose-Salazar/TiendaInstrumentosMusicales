@@ -1,0 +1,59 @@
+﻿@page
+@model asp_presentacion.Pages.Ventanas.RolesModel
+@{
+    ViewData["Titulo"] = "Roles";
+}
+<center>
+    <div>
+        <form method="POST">
+
+            @Html.AntiForgeryToken()
+
+            <div align="left">
+                <h3>Roles</h3>
+            </div>
+
+            <div align="left" class="bt_panel_buttons">
+                <input type="submit"
+                       value="Refrescar"
+                       asp-page-handler="BtRefrescar"
+                       class="btn btn-secondary" />
+            </div>
+
+            @if (ViewData.ContainsKey("Mensaje"))
+            {
+                @await Html.PartialAsync("../Emergentes/Mensajes.cshtml")
+                ;
+            }
+
+            <input id="flNombre"
+                   class="cts_forms form-control"
+                   asp-for="@Model.Filtro.Nombre"
+                   placeholder="Nombre" />
+
+            <br />
+
+            <div class="containers_vn panel panel-default">
+                <table class="tb_data table table-striped table-bordered table-hover">
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                    </tr>
+
+                    @if (Model.Lista != null)
+                    {
+                        @foreach (var elemento in Model.Lista)
+                        {
+                            <tr>
+                                <td>@elemento.Id</td>
+                                <td>@elemento.Nombre</td>
+                            </tr>
+                        }
+                    }
+                </table>
+            </div>
+
+        </form>
+    </div>
+</center>
+
